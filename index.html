@@ -180,6 +180,10 @@
           <label class="lbl" for="msgInput">A note for us <span class="hint" style="display:inline">(optional)</span></label>
           <textarea id="msgInput" maxlength="1000"></textarea>
         </div>
+        <div class="sect" style="margin-top:14px;padding-top:0;border-top:0">
+          <label class="lbl" for="songInput">What song would get you on the dance floor? <span class="hint" style="display:inline">(optional)</span></label>
+          <textarea id="songInput" maxlength="500" placeholder="Song title and artist (feel free to list a few)"></textarea>
+        </div>
 
         <div id="formNote" class="note" hidden></div>
         <div id="formErr" class="err" hidden role="alert"></div>
@@ -364,6 +368,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxKOPZ_sh3fS9SWHcfP5N7i
     showMsg($('formErr'), '');
     $('emailInput').value = prev ? prev.email : '';
     $('msgInput').value = prev ? prev.message : '';
+    $('songInput').value = prev ? (prev.songs || '') : '';
 
     party.members.forEach(function (m) {
       const p = prev && prev.members[m.id] ? prev.members[m.id] : null;
@@ -445,7 +450,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxKOPZ_sh3fS9SWHcfP5N7i
         partyKey: party.partyKey,
         answers: answers,
         email: $('emailInput').value,
-        message: $('msgInput').value
+        message: $('msgInput').value,
+        songs: $('songInput').value
       }
     })
       .then(function (res) {
